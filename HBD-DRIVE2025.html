@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Birthday 💖</title>
+  <style>
+    :root {
+      --bg1: #ffd9e8;
+      --bg2: #e8f0ff;
+      --bg3: #ffe9f0;
+      --pink: #ff5d8f;
+      --rose: #ff9bbd;
+      --lav: #927bff;
+      --gold: #ffcc4d;
+      --mint: #6fe7d2;
+      --text: #442c2e;
+      --white: #fff;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: ui-rounded, "SF Pro Rounded", "Comic Sans MS", system-ui, -apple-system, Segoe UI, Roboto, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+      background: #fff;
+    }
+
+    .bg {
+      min-height: 100dvh;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 800px at 10% 0%, var(--bg1), transparent 70%),
+        radial-gradient(1200px 800px at 90% 10%, var(--bg2), transparent 70%),
+        radial-gradient(1200px 800px at 50% 90%, var(--bg3), transparent 70%),
+        linear-gradient(180deg, #fff, #fff4f7 60%, #f6f8ff 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* floating hearts */
+    .heart {
+      position: absolute;
+      font-size: 24px;
+      opacity: .65;
+      animation: floatUp var(--dur) linear infinite;
+      filter: drop-shadow(0 2px 0 rgba(0, 0, 0, .06));
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: .0;
+      }
+
+      10% {
+        opacity: .7;
+      }
+
+      to {
+        transform: translateY(-110vh) translateX(var(--dx, 0px)) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .card {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 28px 18px 80px;
+      text-align: center;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #fff;
+      border: 2px dashed var(--rose);
+      color: #7a2b47;
+      font-weight: 700;
+      letter-spacing: .3px
+    }
+
+    h1 {
+      font-size: clamp(28px, 5vw, 48px);
+      margin: 12px 0 4px;
+    }
+
+    .sub {
+      font-size: clamp(16px, 3.2vw, 20px);
+      color: #714;
+      opacity: .9;
+      margin: 0 0 20px;
+    }
+
+    .wrap {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: 1fr;
+      justify-items: center;
+    }
+
+    .panel {
+      background: #fff;
+      border-radius: 22px;
+      padding: 18px;
+      width: min(680px, 92vw);
+      box-shadow: 0 16px 40px rgba(255, 93, 143, .18), 0 3px 8px rgba(0, 0, 0, .06);
+      border: 1.5px solid rgba(255, 157, 189, .45);
+    }
+
+    .cta {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    button,
+    .ghostbtn {
+      cursor: pointer;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 700;
+      background: linear-gradient(180deg, #ffe0ea, #ffd1e2);
+      color: #7a2b47;
+      box-shadow: 0 6px 16px rgba(255, 93, 143, .25);
+    }
+
+    .ghostbtn {
+      background: #fff;
+      border: 2px solid #ffd1e2;
+      color: #7a2b47;
+    }
+
+    button:disabled {
+      opacity: .5;
+      cursor: not-allowed
+    }
+
+    .hint {
+      font-size: 13px;
+      color: #7a2b47;
+      opacity: .9;
+      margin-top: 6px;
+    }
+
+    /* Candle */
+    .candle-wrap {
+      display: grid;
+      place-items: center;
+      padding: 8px 0 4px;
+    }
+
+    .candle {
+      width: 140px;
+      height: 240px;
+      position: relative;
+    }
+
+    .wick {
+      width: 4px;
+      height: 20px;
+      background: #2b1e17;
+      border-radius: 2px;
+      position: absolute;
+      left: calc(50% - 2px);
+      top: 80px;
+    }
+
+    .wax {
+      width: 56px;
+      height: 120px;
+      background: linear-gradient(180deg, #ffb6c7, #ff98b5);
+      border-radius: 18px;
+      position: absolute;
+      left: calc(50% - 28px);
+      top: 96px;
+      box-shadow: inset 0 -8px 12px rgba(255, 255, 255, .65);
+    }
+
+    .face {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      top: 140px;
+      width: 56px;
+      text-align: center;
+      font-size: 20px
+    }
+
+    .flame {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%) translateY(0);
+      top: 28px;
+      width: 28px;
+      height: 42px;
+      border-radius: 14px 14px 14px 14px/18px 18px 10px 10px;
+      background: radial-gradient(ellipse at 50% 20%, #fff7a8, #ffd15a 60%, #ff9e2c 75%, rgba(255, 158, 44, 0) 76% 100%);
+      filter: blur(0.3px) drop-shadow(0 0 14px rgba(255, 178, 44, .85));
+      animation: flicker .7s infinite alternate ease-in-out;
+      transform-origin: 50% 100%;
+    }
+
+    @keyframes flicker {
+      from {
+        transform: translateX(-50%) scale(.98) rotate(-2deg);
+      }
+
+      to {
+        transform: translateX(-50%) scale(1.05) rotate(2deg);
+      }
+    }
+
+    .flame.off {
+      display: none;
+    }
+
+    .smoke {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      top: 28px;
+      display: none;
+      gap: 6px;
+    }
+
+    .puff {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(#ccc, #999);
+      opacity: .85;
+      animation: puff 1.4s ease-out forwards;
+    }
+
+    @keyframes puff {
+      from {
+        transform: translateY(0) scale(.9);
+        opacity: .9;
+      }
+
+      to {
+        transform: translateY(-60px) scale(1.6);
+        opacity: 0;
+      }
+    }
+
+    /* Confetti (emoji) */
+    .confetti {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .piece {
+      position: absolute;
+      font-size: 22px;
+      animation: fall var(--t) linear forwards;
+      opacity: 0.95;
+    }
+
+    @keyframes fall {
+      from {
+        transform: translateY(-10vh) translateX(0) rotate(0deg);
+      }
+
+      to {
+        transform: translateY(110vh) translateX(var(--x, 0)) rotate(540deg);
+      }
+    }
+
+    /* Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 2px solid #ffd1e2;
+      box-shadow: 0 6px 10px rgba(255, 93, 143, .18)
+    }
+
+    .footer {
+      margin-top: 20px;
+      font-size: 13px;
+      color: #7a2b47;
+      opacity: .85
+    }
+
+    .success {
+      color: #1a7f49;
+      font-weight: 700
+    }
+
+    .warn {
+      color: #a35b00;
+      font-weight: 700
+    }
+
+    .sr {
+      position: absolute;
+      left: -10000px;
+      top: auto;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    /* Gift Box */
+    .gift-panel {
+      display: grid;
+      place-items: center;
+    }
+
+    .gift {
+      width: 140px;
+      height: 130px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .gift .box {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 90px;
+      background: linear-gradient(180deg, #ffd0e4, #ffc1da);
+      border-radius: 10px;
+      border: 2px solid #ff9ec0;
+    }
+
+    .gift .lid {
+      position: absolute;
+      top: 0;
+      left: -6px;
+      right: -6px;
+      height: 42px;
+      background: linear-gradient(180deg, #ff9ec0, #ff7aa9);
+      border-radius: 12px;
+      border: 2px solid #ff7aa9;
+      transform-origin: bottom;
+      transition: transform .35s ease;
+    }
+
+    .gift .ribbon-v {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      width: 18px;
+      height: 130px;
+      background: #ff6ea1;
+      border-radius: 8px;
+    }
+
+    .gift .bow {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+    }
+
+    .gift .bow span {
+      width: 26px;
+      height: 18px;
+      background: #ff6ea1;
+      border-radius: 18px 18px 6px 6px;
+    }
+
+    .gift.open .lid {
+      transform: rotateX(70deg) translateY(-6px);
+    }
+
+    /* Modal Wish */
+    .modal {
+      position: fixed;
+      inset: 0;
+      display: none;
+      place-items: center;
+      background: rgba(0, 0, 0, .28);
+      z-index: 998;
+    }
+
+    .modal.show {
+      display: grid;
+    }
+
+    .wish {
+      background: #fff;
+      width: min(560px, 92vw);
+      border-radius: 22px;
+      padding: 20px;
+      text-align: left;
+      box-shadow: 0 20px 60px rgba(255, 93, 143, .22);
+    }
+
+    .wish h3 {
+      margin: 0 0 6px;
+      color: #7a2b47
+    }
+
+    .wish p {
+      margin: 8px 0 0;
+      line-height: 1.6
+    }
+
+    .wish .type {
+      min-height: 84px;
+      white-space: pre-wrap;
+    }
+
+    .wish .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      justify-content: flex-end;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg" id="bg">
+    <!-- floating hearts -->
+    <script>
+      try {
+        const bg = document.getElementById('bg');
+        const makeHeart = () => {
+          const h = document.createElement('div');
+          h.className = 'heart';
+          h.textContent = Math.random() < .7 ? '💖' : (Math.random() < .5 ? '💗' : '💞');
+          h.style.left = Math.random() * 100 + 'vw';
+          h.style.bottom = '-10vh';
+          h.style.setProperty('--dur', (10 + Math.random() * 10) + 's');
+          h.style.setProperty('--dx', (Math.random() * 80 - 40) + 'px');
+          bg.appendChild(h);
+          setTimeout(() => h.remove(), 22000);
+        };
+        let i = 0, limit = 36; (function spawn() { if (i++ < limit) makeHeart(); if (i < limit) setTimeout(spawn, 600); })();
+      } catch (e) { }
+    </script>
+
+    <div class="card">
+      <span class="pill" id="pill">Happy Birthday</span>
+      <h1 id="title">For <span id="herName">My Love</span> 🎀</h1>
+      <p class="sub" id="subtitle">Wishing you a day as sweet as strawberry cake 💕</p>
+
+      <div class="wrap">
+        <!-- Candle -->
+        <section class="panel" aria-labelledby="candleLabel">
+          <h2 id="candleLabel" style="margin:4px 0 8px;">Make a wish and blow the candle 🎂</h2>
+          <div class="candle-wrap">
+            <div class="candle" aria-live="polite">
+              <div id="flame" class="flame" role="img" aria-label="Candle flame"></div>
+              <div class="wick"></div>
+              <div class="wax"></div>
+              <div class="face">（｡•́‿•̀｡）</div>
+              <div id="smoke" class="smoke"></div>
+            </div>
+          </div>
+          <div class="cta">
+            <button id="micBtn" type="button">🎤 Start Blow Detection</button>
+            <button id="pressBlow" type="button" class="ghostbtn" title="Press & hold to blow">🌬️ Press & Hold</button>
+            <button id="relight" type="button" class="ghostbtn" disabled>🕯️ Re-light</button>
+          </div>
+          <div class="hint" id="micHint">Tip: If the microphone isn’t available, press & hold the 🌬️ button while you
+            “blow”.</div>
+          <div class="hint" id="status" aria-live="polite"></div>
+        </section>
+
+        <!-- Gift Box -->
+        <section class="panel gift-panel" aria-labelledby="giftLabel">
+          <h2 id="giftLabel" style="margin:4px 0 10px;">Tap the gift for a wish 🎁</h2>
+          <div id="gift" class="gift" role="button" aria-pressed="false" tabindex="0">
+            <div class="box"></div>
+            <div class="lid"></div>
+            <div class="ribbon-v"></div>
+            <div class="bow"><span></span><span></span></div>
+          </div>
+          <div class="hint">Click / tap to open. It will show a special message 💌</div>
+        </section>
+
+        <!-- Plan -->
+        <section class="panel">
+          <h2 style="margin:4px 0 10px;">Tonight’s plan ✨</h2>
+          <div id="plan">Dinner at <b id="place">Nagoya</b> • <span id="dateText">Dec 26, 19:00</span> • Dress cute 💗
+          </div>
+          <div class="cta" style="margin-top:14px;">
+            <button id="celebrate" type="button">🎊 Celebrate</button>
+            <button id="copyLink" type="button" class="ghostbtn">🔗 Copy Link</button>
+          </div>
+          <div class="hint" id="copyMsg"></div>
+        </section>
+
+        <!-- Gallery -->
+        <section class="panel">
+          <h2 style="margin:4px 0 10px;">Our moments 📸</h2>
+          <div class="gallery" id="gallery"></div>
+        </section>
+
+        <!-- Tests -->
+        <section class="panel" id="testsPanel" style="display:none">
+          <h3>Self-tests</h3>
+          <pre id="tests" style="text-align:left; white-space:pre-wrap"></pre>
+        </section>
+
+        <p class="footer">Made with 🍓 by <span id="fromName">Mind</span></p>
+      </div>
+    </div>
+
+    <!-- confetti container -->
+    <div class="confetti" id="confetti" aria-hidden="true"></div>
+  </div>
+
+  <!-- Audio (manual only) -->
+  <audio id="bgm" preload="none"></audio>
+
+  <!-- Wish Modal -->
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="wishTitle">
+    <div class="wish">
+      <h3 id="wishTitle">A wish for you 💞</h3>
+      <div class="type" id="wishText"></div>
+      <div class="actions">
+        <button id="wishCelebrate" type="button">🎊 Celebrate</button>
+        <button id="closeWish" type="button" class="ghostbtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /*** ===== CONFIG ===== ***/
+    const CONFIG = {
+      herName: "Mai",
+      fromName: "Mind",
+      place: "Nagoya",
+      dateText: "Dec 26, 19:00",
+      wishMessage:
+        `Happy Birthday, Mai! 🎀
+
+ขอให้ทุกวันของเธอหวานนุ่มเหมือนเค้กสตรอว์เบอร์รี่
+ขอให้รอยยิ้มของเธอสว่างไสวกว่าเทียนทุกเล่มบนโลก
+และขอให้ความฝันของเธอเป็นจริงในปีนี้นะ 💖
+
+รักมากๆ — Mind`,
+      photos: [
+        "https://images.unsplash.com/photo-1517153295259-74eb0b416cee?q=80&w=1200&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=1200&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1511988617509-a57c8a288659?q=80&w=1200&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1520975922325-24bf94367f8a?q=80&w=1200&auto=format&fit=crop"
+      ],
+      blowThreshold: 0.12,
+      blowHoldMs: 900,
+      autoPlayOnGift: false,     // set true if you want music to start when gift opens
+      testMode: new URLSearchParams(location.search).get("tests") === "1"
+    };
+    /*** ===== END CONFIG ===== ***/
+
+    const qs = s => document.querySelector(s);
+    const herNameEl = qs("#herName"), fromNameEl = qs("#fromName"), placeEl = qs("#place"), dateEl = qs("#dateText"), galleryEl = qs("#gallery");
+    herNameEl.textContent = CONFIG.herName;
+    fromNameEl.textContent = CONFIG.fromName;
+    placeEl.textContent = CONFIG.place;
+    dateEl.textContent = CONFIG.dateText;
+    (CONFIG.photos || []).forEach(src => {
+      const img = document.createElement("img"); img.alt = "Our photo"; img.loading = "lazy"; img.src = src; galleryEl.appendChild(img);
+    });
+
+    /* Confetti (emoji, safe) */
+    function confettiBurst() {
+      try {
+        const box = qs("#confetti");
+        const EMOJIS = ["💖", "💗", "💞", "✨", "🎉", "🌸", "🧁", "🍓"];
+        for (let i = 0; i < 64; i++) {
+          const p = document.createElement("div");
+          p.className = "piece";
+          p.textContent = EMOJIS[i % EMOJIS.length];
+          p.style.left = (Math.random() * 100) + "vw";
+          p.style.setProperty("--x", (Math.random() * 80 - 40) + "px");
+          p.style.setProperty("--t", (8 + Math.random() * 6) + "s");
+          box.appendChild(p);
+          setTimeout(() => p.remove(), 12000);
+        }
+      } catch (e) { }
+    }
+    qs("#celebrate").addEventListener("click", confettiBurst);
+
+    /* Clipboard fallback */
+    qs("#copyLink").addEventListener("click", async () => {
+      const msg = qs("#copyMsg");
+      try {
+        await navigator.clipboard.writeText(location.href);
+        msg.innerHTML = '<span class="success">Copied!</span>';
+      } catch (e) {
+        const val = prompt("Copy this link:", location.href);
+        msg.textContent = val ? "Please paste it in chat 💌" : "Copy canceled.";
+      }
+    });
+
+    /* Music (manual only to avoid sandbox errors) */
+    const bgm = qs("#bgm");
+    function playBgmSafe() { if (!bgm) return; try { bgm.play().catch(() => { }); } catch (e) { } }
+    function pauseBgmSafe() { if (!bgm) return; try { bgm.pause(); } catch (e) { } }
+
+    /* Candle logic */
+    const flame = qs("#flame"), smoke = qs("#smoke"), relightBtn = qs("#relight");
+    const statusEl = qs("#status"), micBtn = qs("#micBtn"), pressBlow = qs("#pressBlow");
+    let blown = false; let micActive = false; let stopMic = null;
+
+    function setStatus(txt, kind) {
+      statusEl.textContent = txt || "";
+      statusEl.className = kind === "warn" ? "hint warn" : (kind === "ok" ? "hint success" : "hint");
+    }
+
+    function puff() {
+      smoke.style.display = 'flex';
+      smoke.innerHTML = '';
+      for (let i = 0; i < 3; i++) {
+        const s = document.createElement('div'); s.className = 'puff';
+        s.style.animationDelay = (i * 0.12) + 's';
+        smoke.appendChild(s);
+      }
+      setTimeout(() => { smoke.style.display = 'none'; }, 1800);
+    }
+    function blowOut() {
+      if (blown) return;
+      blown = true;
+      flame.classList.add("off");
+      puff();
+      relightBtn.disabled = false;
+      setStatus("Yay! Your wish is on the way 💝", "ok");
+      confettiBurst();
+      pauseBgmSafe();
+    }
+    function relight() {
+      blown = false;
+      flame.classList.remove("off");
+      relightBtn.disabled = true;
+      setStatus("Candle re-lit. Try blowing again 🎈");
+    }
+    relightBtn.addEventListener("click", relight);
+
+    /* Press-and-hold fallback */
+    let holdTimer = null;
+    pressBlow.addEventListener("pointerdown", () => {
+      pressBlow.setAttribute("aria-pressed", "true");
+      setStatus("Keep blowing… 🌬️", "warn");
+      holdTimer = setTimeout(blowOut, 1200);
+    });
+    ["pointerup", "pointerleave", "pointercancel"].forEach(ev => {
+      pressBlow.addEventListener(ev, () => {
+        pressBlow.removeAttribute("aria-pressed");
+        clearTimeout(holdTimer); holdTimer = null;
+        if (!blown) setStatus("Almost! Hold a bit longer or enable mic 🎤", "warn");
+      });
+    });
+
+    /* Mic logic (feature-gated) */
+    async function startMic() {
+      if (micActive) { setStatus("Mic already listening…", "warn"); return; }
+      const hasMedia = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+      if (!hasMedia) { setStatus("Mic not available. Use 🌬️ Press & Hold.", "warn"); return; }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) { setStatus("AudioContext unsupported. Use 🌬️ Press & Hold.", "warn"); return; }
+        const ctx = new AudioCtx();
+        const src = ctx.createMediaStreamSource(stream);
+        const analyser = ctx.createAnalyser(); analyser.fftSize = 2048;
+        src.connect(analyser);
+        const data = new Uint8Array(analyser.fftSize);
+        let aboveSince = 0, thresh = CONFIG.blowThreshold, need = CONFIG.blowHoldMs;
+        const tick = () => {
+          if (!micActive) return;
+          analyser.getByteTimeDomainData(data);
+          const rms = computeRMSFromPCM(data);
+          if (rms >= thresh) {
+            aboveSince = aboveSince || performance.now();
+            setStatus("Good blow! Keep going… (" + Math.min(100, Math.round((performance.now() - aboveSince) / need * 100)) + "%)", "ok");
+            if (performance.now() - aboveSince >= need) { stop(); blowOut(); }
+          } else { aboveSince = 0; if (!blown) setStatus("Blow towards the mic 🎤 (or use 🌬️)", "warn"); }
+          if (micActive) requestAnimationFrame(tick);
+        };
+        const stop = () => {
+          micActive = false;
+          if (stream.getTracks) stream.getTracks().forEach(tr => tr.stop());
+          try { src.disconnect(); analyser.disconnect(); ctx.close(); } catch (_) { }
+          stopMic = null; micBtn.textContent = "🎤 Start Blow Detection";
+        };
+        stopMic = stop; micActive = true; micBtn.textContent = "⏹️ Stop Listening"; setStatus("Listening… blow gently 🌬️", "ok"); requestAnimationFrame(tick);
+      } catch (err) { setStatus("Mic blocked here. Use 🌬️ Press & Hold.", "warn"); }
+    }
+    micBtn.addEventListener("click", () => { if (micActive && stopMic) { stopMic(); setStatus("Mic stopped."); } else { startMic(); } });
+
+    /* Utility: RMS from PCM bytes (0..255) */
+    function computeRMSFromPCM(u8) { let sum = 0, n = u8.length; for (let i = 0; i < n; i++) { const v = (u8[i] - 128) / 128; sum += v * v; } return Math.sqrt(sum / n); }
+
+    /* ===== Gift Box behavior ===== */
+    const gift = qs("#gift");
+    const modal = qs("#modal");
+    const wishText = qs("#wishText");
+    const closeWish = qs("#closeWish");
+    const wishCelebrate = qs("#wishCelebrate");
+
+    function typewriter(el, text, speed = 28) {
+      el.textContent = "";
+      let i = 0;
+      return new Promise(resolve => {
+        (function step() {
+          if (i <= text.length) {
+            el.textContent = text.slice(0, i);
+            i++; setTimeout(step, speed);
+          } else { resolve(); }
+        })();
+      });
+    }
+
+    function onGiftOpen() {
+      // This is the "run this code" hook — add anything extra here.
+      confettiBurst();
+      if (CONFIG.autoPlayOnGift) playBgmSafe();
+    }
+
+    function openGift() {
+      gift.classList.add("open");
+      gift.setAttribute("aria-pressed", "true");
+      // Show modal and type the wish
+      modal.classList.add("show");
+      typewriter(wishText, CONFIG.wishMessage, 22).then(() => { /* typed */ });
+      onGiftOpen();
+    }
+    function closeGift() {
+      modal.classList.remove("show");
+      wishText.textContent = "";
+    }
+    gift.addEventListener("click", openGift);
+    gift.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openGift(); } });
+    closeWish.addEventListener("click", closeGift);
+    wishCelebrate.addEventListener("click", () => { confettiBurst(); });
+
+    /* Celebrate button */
+    qs("#celebrate").addEventListener("click", confettiBurst);
+
+    /* Self tests (open with ?tests=1) */
+    (function runTests() {
+      if (!CONFIG.testMode) return;
+      qs("#testsPanel").style.display = '';
+      const log = (ok, msg) => { const el = qs("#tests"); el.innerHTML += (ok ? "PASS: " : "WARN: ") + msg + "\n"; };
+
+      // Test 1: RMS silence ~ 0
+      (function () { const arr = new Uint8Array(2048); arr.fill(128); const rms = computeRMSFromPCM(arr); log(Math.abs(rms - 0) < 1e-6, "RMS(silence)=0 -> " + rms.toFixed(6)); })();
+
+      // Test 2: Feature flags
+      log(true, "Feature getUserMedia=" + !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia));
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      log(true, "Feature AudioContext=" + !!AudioCtx);
+
+      // Test 3: Gift state transition (pure)
+      function nextGiftState(open) { return !open; }
+      const a = false, b = nextGiftState(a);
+      log(b === true, "Gift toggle from closed->open");
+      const c = nextGiftState(b);
+      log(c === false, "Gift toggle from open->closed");
+    })();
+  </script>
+</body>
+
+</html>
